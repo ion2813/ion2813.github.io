@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>农产品溯源一物一码管理系统_农产品溯源平台_农产品质量追溯系统</title>
+<meta name="description" content="农产品溯源一物一码管理系统，为种植基地与加工企业提供一物一码赋码、全程质量追溯与扫码防伪，实现从田间到餐桌的可信溯源。">
+<meta name="keywords" content="农产品溯源一物一码管理系统,农产品溯源平台,农产品质量追溯系统,一物一码">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="农产品溯源一物一码管理系统_农产品溯源平台_农产品质量追溯系统">
+<meta property="og:description" content="一物一码赋码、全程质量追溯、扫码防伪验真，助力农产品品牌可信化升级。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.qinghe-trace.cn/">
+<style>
+:root{
+  --brand:#1f7a5c;
+  --brand-dark:#145941;
+  --brand-light:#e6f4ee;
+  --accent:#d98324;
+  --accent-soft:#fdf1e2;
+  --ink:#1d2b28;
+  --ink-soft:#4a5c58;
+  --line:#d8e5e0;
+  --bg:#f5faf8;
+  --white:#ffffff;
+  --shadow:0 8px 28px rgba(20,89,65,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{color:var(--accent);}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+h1{font-size:clamp(1.7rem,3.4vw,2.7rem);letter-spacing:.5px;}
+h2{font-size:clamp(1.35rem,2.4vw,1.95rem);}
+h3{font-size:clamp(1.08rem,1.5vw,1.28rem);}
+p{margin:0 0 1em;}
+.container{width:min(1180px,92vw);margin-inline:auto;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:clamp(1rem,1.6vw,1.22rem);color:var(--brand-dark);letter-spacing:.3px;}
+.logo-mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),#2fa87f);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+nav.main ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;}
+nav.main a{
+  font-size:.95rem;font-weight:600;color:var(--ink-soft);padding:.3rem 0;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{border-color:var(--accent);color:var(--brand-dark);}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);color:var(--brand-dark);
+  border-radius:10px;padding:.5rem .8rem;font-size:.9rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle:hover{background:#d4ece2;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0f4c3a 0%,#1f7a5c 45%,#2fa87f 100%);
+  color:#fff;padding:clamp(3rem,7vw,5.5rem) 0 clamp(3rem,6vw,5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -30% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);
+  border-radius:50%;
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;}
+.hero h1{color:#fff;margin-bottom:.5em;}
+.hero h1 span{color:#bdf3dc;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#eafaf3;border-radius:999px;padding:.28rem .9rem;font-size:.82rem;letter-spacing:1px;margin-bottom:1rem;}
+.hero-lead{color:#e2f5ee;font-size:1.02rem;max-width:46em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.7rem 1.5rem;
+  font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18);color:var(--brand-dark);}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-2px);}
+.hero-figure{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:1rem;
+  box-shadow:0 20px 48px rgba(6,40,30,.35);
+}
+.hero-figure figcaption{font-size:.82rem;color:#cdeee0;padding:.6rem .4rem 0;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:clamp(2rem,4vw,2.8rem);position:relative;z-index:2;}
+.stat{
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:12px;
+  padding:.9rem 1rem;text-align:center;
+}
+.stat b{display:block;font-size:clamp(1.2rem,2.2vw,1.7rem);color:#fff;}
+.stat span{font-size:.82rem;color:#cdeee0;}
+
+/* sections */
+section.block{padding:clamp(2.6rem,5vw,4.2rem) 0;}
+.section-head{max-width:60em;margin-bottom:2rem;}
+.section-head .eyebrow{
+  display:inline-block;color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.4rem;
+}
+.section-head p{color:var(--ink-soft);}
+.alt{background:#eef7f3;}
+
+/* cards */
+.grid{display:grid;gap:1.3rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 10px rgba(20,89,65,.05);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b6d9cb;}
+.card h3{color:var(--brand-dark);margin-bottom:.45em;}
+.card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:0;}
+.card .num{
+  display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:800;font-size:.9rem;margin-bottom:.8rem;
+}
+
+/* feature list with image */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+.feature-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem;}
+.feature-list li{
+  background:var(--white);border-left:4px solid var(--brand);border-radius:10px;padding:.85rem 1rem;
+  box-shadow:0 2px 8px rgba(20,89,65,.05);font-size:.94rem;color:var(--ink-soft);
+}
+.feature-list li b{color:var(--brand-dark);display:block;margin-bottom:.15rem;}
+figure.ph{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;}
+figure.ph img{aspect-ratio:16/11;object-fit:cover;width:100%;}
+figure.ph figcaption{font-size:.8rem;color:var(--ink-soft);padding:.7rem 1rem;border-top:1px solid var(--line);}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;}
+.tab{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.45rem 1.05rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.tab:hover{border-color:var(--brand);color:var(--brand-dark);}
+.tab.is-active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;
+  padding:.4rem .9rem;background:#fff;flex:1 1 220px;max-width:340px;
+}
+.search-box input{border:0;outline:none;font-size:.9rem;flex:1;min-width:0;background:transparent;color:var(--ink);}
+.search-box button{border:0;background:var(--brand-light);color:var(--brand-dark);border-radius:999px;padding:.3rem .75rem;font-size:.82rem;font-weight:700;cursor:pointer;}
+.empty-tip{display:none;color:var(--ink-soft);font-size:.92rem;padding:.9rem;border:1px dashed var(--line);border-radius:10px;background:#fff;}
+
+/* case cards */
+.case-card{display:flex;flex-direction:column;gap:.7rem;}
+.case-card .meta{font-size:.8rem;color:var(--accent);font-weight:700;}
+.case-card .tagline{font-size:.9rem;color:var(--ink-soft);}
+.case-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .85rem;
+  font-size:.82rem;color:var(--ink-soft);cursor:pointer;font-weight:600;transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light);}
+.mini-btn.is-liked{background:var(--accent-soft);border-color:var(--accent);color:#a35c10;}
+.mini-btn.is-saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative;}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  position:absolute;top:-.9rem;left:1.1rem;background:var(--brand);color:#fff;
+  font-size:.78rem;font-weight:800;border-radius:8px;padding:.2rem .55rem;
+}
+.step h3{font-size:1.02rem;margin:.6rem 0 .4em;color:var(--brand-dark);}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+/* faq */
+.faq-list{display:grid;gap:.75rem;max-width:60rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--brand-dark);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .plus{color:var(--accent);font-size:1.2rem;transition:transform .2s;flex:0 0 auto;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;}
+.faq-a p{padding:0 1.1rem 1rem;margin:0;font-size:.93rem;color:var(--ink-soft);}
+.faq-item.open .faq-a{max-height:340px;}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand));color:#fff;border-radius:20px;
+  padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.4fr auto;gap:1.6rem;align-items:center;
+}
+.cta-band h2{color:#fff;margin-bottom:.3em;}
+.cta-band p{color:#d5f0e5;margin:0;}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.cta-form input{
+  border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);border-radius:999px;
+  padding:.65rem 1.1rem;color:#fff;font-size:.9rem;min-width:190px;font-family:inherit;
+}
+.cta-form input::placeholder{color:#bfe6d6;}
+.cta-form input:focus{outline:2px solid #fff;outline-offset:1px;}
+
+/* news */
+.news-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.news-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;}
+.news-item time{font-size:.78rem;color:var(--accent);font-weight:700;}
+.news-item h3{font-size:1rem;margin:.5rem 0 .45em;}
+.news-item p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+/* footer */
+footer.site{background:#0e3b2d;color:#c9e6da;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem;}
+footer.site h4{color:#fff;font-size:.98rem;margin:0 0 .8em;}
+footer.site a{color:#c9e6da;}
+footer.site a:hover{color:#fff;}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#9dc6b5;}
+
+/* toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.05rem;cursor:pointer;display:none;
+  box-shadow:0 8px 22px rgba(20,89,65,.35);z-index:150;
+}
+#toTop:hover{background:var(--brand-dark);}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-figure{max-width:620px;}
+  .grid-3,.news-list{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta-band{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .split{grid-template-columns:1fr;}
+  .grid-3,.grid-2,.news-list,.steps{grid-template-columns:1fr;}
+  nav.main{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.8rem 4vw 1.1rem;box-shadow:0 12px 24px rgba(20,89,65,.12);
+  }
+  nav.main.open{display:block;}
+  nav.main ul{flex-direction:column;gap:.2rem;}
+  nav.main a{display:block;padding:.65rem .3rem;border-bottom:1px solid #eef5f2;}
+  .nav-toggle{display:inline-block;}
+  .footer-grid{grid-template-columns:1fr;}
+  section.block{padding:2.2rem 0;}
+}
+@media (max-width:420px){
+  .hero-stats{grid-template-columns:1fr;}
+  .btn{width:100%;justify-content:center;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="青禾码 农产品溯源一物一码管理系统">
+      <span class="logo-mark" aria-hidden="true">青禾</span>
+      <span>青禾码 · 农产品溯源一物一码</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ▾</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#capability">系统能力</a></li>
+        <li><a href="#process">赋码流程</a></li>
+        <li><a href="#cases">落地案例</a></li>
+        <li><a href="#industry">行业方案</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">免费试用</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">GRAIN TO TABLE · 全程可信溯源</span>
+        <h1>农产品溯源一物一码管理系统<br><span>让每一份农产品都有专属“身份档案”</span></h1>
+        <p class="hero-lead">
+          青禾码农产品溯源一物一码管理系统围绕“一物一码”为每一批次农产品分配唯一数字身份，串联种子、种植、灌溉、采收、加工、仓储、物流到销售的完整链路，形成不可篡改的农产品质量追溯系统。消费者扫码即见产地、检测报告与流通记录，企业与监管部门可按码倒查责任源头，将农产品溯源平台变成品牌信任的增长引擎。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">预约免费试用</a>
+          <a class="btn btn-ghost" href="#process">查看赋码流程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1 码 1 物</b><span>唯一身份不可复制</span></div>
+          <div class="stat"><b>18 项</b><span>追溯数据维度</span></div>
+          <div class="stat"><b>0.2 秒</b><span>扫码响应时间</span></div>
+          <div class="stat"><b>320+</b><span>合作基地与企业</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=900&q=70" alt="农产品溯源一物一码管理系统在农田基地进行扫码赋码的作业场景" loading="eager" width="900" height="600">
+        <figcaption>基地现场赋码：采后即贴标，一物一码同步写入批次与地块信息。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 能力 -->
+  <section class="block" id="capability">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">System Capability</span>
+        <h2>一套系统打通赋码、追溯、防伪与营销</h2>
+        <p>农产品溯源一物一码管理系统并非简单的标签打印工具，而是覆盖数据采集、码管理、核验与可视化看板的一体化平台。以下六项核心能力，构成农产品质量追溯系统的技术底座。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>一物一码赋码中心</h3>
+          <p>支持明码、暗码、二维码与激光刻码多种形式，按批次自动生成唯一编码规则，避免重码与串码，适用于箱、袋、筐、礼盒等不同包装形态。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>全链条数据采集</h3>
+          <p>移动端与物联网终端双通道采集，记录地块、农事操作、投入品、采收时间、温湿度、运输轨迹等关键节点，形成连续的溯源档案。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>扫码验真与防伪</h3>
+          <p>消费者扫码即触发真伪核验，统计扫码次数与地域分布，异常高频扫码自动预警，有效识别翻印标签与二次流通风险。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>检测报告在线托管</h3>
+          <p>农残、重金属、微生物等检测报告与具体批次绑定，扫码直达原始凭证，让农产品溯源平台真正具备公信力。</p>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>召回与风险处置</h3>
+          <p>出现问题批次时可按码、按批次、按地块一键定位，快速推送消费者提示，缩短召回周期，降低品牌损失。</p>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>数据看板与政府对接</h3>
+          <p>可视化呈现扫码量、区域分布、活跃基地与异常事件，并按标准接口向监管平台报送追溯数据，减少重复填报。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="block alt" id="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Workflow</span>
+        <h2>从基地建码到消费者扫码的四步落地路径</h2>
+        <p>农产品溯源一物一码管理系统强调低门槛上线：无需更换现有生产线，一台手机或一支手持终端即可完成现场赋码与数据回传，通常七日内即可跑通首个品类。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>建档建模</h3>
+          <p>录入基地、地块、作物品种与负责人信息，建立企业专属的溯源模型与编码规则，明确需要采集的关键字段。</p>
+        </article>
+        <article class="step">
+          <h3>批次赋码</h3>
+          <p>采收或加工完成后生成批次标签，现场扫码绑定批次号与包装数量，系统自动校验重复与遗漏。</p>
+        </article>
+        <article class="step">
+          <h3>流通登记</h3>
+          <p>出库、运输、入仓、上架各环节扫码登记，形成时间轴式流通记录，为农产品质量追溯系统补全链路证据。</p>
+        </article>
+        <article class="step">
+          <h3>扫码验真</h3>
+          <p>消费者扫码查看溯源页，可收藏与分享，企业同步收到扫码数据回流，用于市场洞察与复购运营。</p>
+        </article>
+      </div>
+      <div class="split" style="margin-top:2.6rem;">
+        <figure class="ph">
+          <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&w=800&q=70" alt="农产品溯源平台扫码核验包装上的一物一码标签" loading="lazy" width="800" height="550">
+          <figcaption>包装赋码后即可扫码核验，二维码与暗码双重校验提升防伪强度。</figcaption>
+        </figure>
+        <ul class="feature-list">
+          <li><b>现场采集更省力</b>弱网环境下支持离线暂存，恢复网络后自动补传，山区基地同样可用。</li>
+          <li><b>数据留痕更完整</b>每一次修改均保留操作人与时间戳，满足审计与追溯举证需要。</li>
+          <li><b>扫码体验更轻快</b>溯源页首屏加载控制在两秒内，图文与检测报告分层展示。</li>
+          <li><b>对接监管更顺畅</b>内置标准数据接口，可与地方农产品追溯平台按需同步。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例/品类筛选 -->
+  <section class="block" id="cases">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Case Filter</span>
+        <h2>不同品类的溯源落地实践</h2>
+        <p>农产品溯源一物一码管理系统在实际部署中会因品类差异调整码型与采集重点。以下案例覆盖果蔬、粮油、畜禽、水产与茶饮原料，可按品类筛选或直接搜索关键词，查看对应方案说明。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="tab is-active" data-cat="all">全部</button>
+        <button class="tab" data-cat="vegetable">果蔬</button>
+        <button class="tab" data-cat="grain">粮油</button>
+        <button class="tab" data-cat="meat">畜禽</button>
+        <button class="tab" data-cat="aquatic">水产</button>
+        <button class="tab" data-cat="tea">茶饮原料</button>
+        <div class="search-box">
+          <input id="caseSearch" type="search" placeholder="搜索品类、产地或编码方式" aria-label="搜索溯源案例">
+          <button id="caseSearchBtn" type="button">筛选</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="caseGrid">
+        <article class="card case-card" data-cat="vegetable" data-key="果蔬 生鲜 冷链 基地 二维码 蔬菜 水果">
+          <span class="meta">果蔬 · 云南高原基地</span>
+          <h3>高原生鲜蔬菜：冷链全程温度留痕</h3>
+          <p class="tagline">每筐一码，采收、预冷、冷链温度分段写入，扫码可见从田间到货架的温差曲线，异常时段自动标记。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 点赞 <span class="like-count">128</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="grain" data-key="粮油 大米 杂粮 袋装 赋码 追溯">
+          <span class="meta">粮油 · 黑龙江稻米产区</span>
+          <h3>袋装大米：批次与碾磨日期双绑定</h3>
+          <p class="tagline">袋码与垛码分层管理，扫码显示稻谷来源地块、收割年份、碾磨日期与检测批次，杜绝以旧充新。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 点赞 <span class="like-count">96</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="meat" data-key="畜禽 生猪 牛羊 检疫 冷链 溯源">
+          <span class="meta">畜禽 · 中原养殖合作社</span>
+          <h3>生鲜猪肉：检疫证明随码同行</h3>
+          <p class="tagline">从养殖出栏到屠宰分割逐环节登记，检疫合格证明与分割批次关联，消费者扫码可核对证件编号。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 点赞 <span class="like-count">143</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="aquatic" data-key="水产 养殖 池塘 溯源 活鲜 冷冻">
+          <span class="meta">水产 · 东南沿海养殖区</span>
+          <h3>池塘水产：水质与投喂记录可查</h3>
+          <p class="tagline">按塘口建档，记录溶解氧、投喂与用药记录，上市前检测与运输箱体温度一并写入溯源档案。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 点赞 <span class="like-count">71</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="tea" data-key="茶饮 茶叶 原料 加工 赋码 溯源">
+          <span class="meta">茶饮原料 · 西南茶园</span>
+          <h3>茶叶原料：采摘批次精确到山头</h3>
+          <p class="tagline">采摘日期、山头地块、杀青工艺与评茶记录全部绑定批次码，适配连锁茶饮的原料验收流程。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 点赞 <span class="like-count">115</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="vegetable" data-key="果蔬 水果 柑橘 分选 礼盒 防伪">
+          <span class="meta">果蔬 · 华中柑橘产区</span>
+          <h3>柑橘礼盒：分选等级与防伪并用</h3>
+          <p class="tagline">分选线上按糖度与果径分级赋码，礼盒外码与内袋码联动，重复扫码自动提示已核验次数。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">♡ 点赞 <span class="like-count">88</span></button>
+            <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">未找到匹配的案例，请更换关键词或切换品类标签。</p>
+    </div>
+  </section>
+
+  <!-- 行业方案 + 数据 -->
+  <section class="block alt" id="industry">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Industry Solution</span>
+        <h2>面向不同角色的农产品溯源平台价值</h2>
+        <p>农产品质量追溯系统的价值不止于合规，更在于把分散的生产数据转化为可持续运营的资产。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>种植与养殖基地</h3>
+          <p>用一套移动端记录替代纸质农事本，采收即赋码，出库即留痕，减少人工整理成本；同时借助扫码数据了解产品流向哪些城市，为下一季种植计划提供依据。</p>
+        </article>
+        <article class="card">
+          <h3>加工与包装企业</h3>
+          <p>建立批次与原料的对应关系，出现质量异议时快速锁定原料来源与加工时段，缩短排查时间，降低退换货带来的隐性损耗。</p>
+        </article>
+        <article class="card">
+          <h3>商超与生鲜渠道</h3>
+          <p>在货架端展示溯源码与检测凭证，增强消费者对生鲜品类的信任；依据扫码热度调整陈列位置，提升高信任度商品的周转。</p>
+        </article>
+        <article class="card">
+          <h3>地方监管与行业协会</h3>
+          <p>通过统一接口获取主体与批次数据，形成区域农产品溯源平台视图，支持重点品类抽检与风险预警，推动一物一码成为区域品牌标准。</p>
+        </article>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:1.6rem;">
+        <article class="card">
+          <span class="num">A</span>
+          <h3>溯源数据从不孤立</h3>
+          <p>农事记录、检测报告、物流温控与销售流向在同一编码下汇聚，任何一次扫码都能回溯到具体地块与操作人。</p>
+        </article>
+        <article class="card">
+          <span class="num">B</span>
+          <h3>防伪不是一次性动作</h3>
+          <p>扫码次数、首次扫码时间、地域分布共同构成核验模型，翻码、回收利用旧标签等行为会触发提示与预警。</p>
+        </article>
+        <article class="card">
+          <span class="num">C</span>
+          <h3>品牌故事由数据讲</h3>
+          <p>溯源页可嵌入基地照片、农人讲解与季节笔记，让农产品溯源一物一码管理系统同时承担品牌内容承载的角色。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于一物一码溯源的常见问题</h2>
+        <p>以下问题来自基地、加工企业与渠道方的实际咨询，涵盖赋码方式、数据安全、成本与对接等内容。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>基地没有稳定的网络，还能正常赋码吗？</span><span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。系统支持离线模式，现场赋码与数据录入暂存在终端本地，恢复网络后自动补传并校验一致性，山区、园区等信号较弱区域同样可稳定作业。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>一物一码与批次码有什么区别？</span><span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>批次码代表一批产品共用一个编号，一物一码则为最小销售单元分配唯一编码。前者便于生产管理，后者能支撑单品级验真、扫码次数统计与精准召回，农产品溯源一物一码管理系统通常两者并用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>标签成本会不会很高？</span><span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>系统按需生成码包并支持多种标签耗材方案，包括普通不干胶、热敏标签与激光刻码。企业可按包装形态与品类选择适配方式，码数据云端管理，不重复采购硬件。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>检测报告如何保证真实可信？</span><span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>报告由具备资质的检测机构出具后上传并与批号绑定，页面展示报告编号、出具机构与日期；企业修改记录全部留痕，消费者扫码看到的是与当前批次对应的原始凭证。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>能否与现有监管平台对接？</span><span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>平台提供标准数据接口与字段映射工具，可按地方农产品追溯平台的规范同步主体、批次与流通数据，避免重复录入，具体对接周期视对方接口要求而定。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>上线需要多长时间？</span><span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>标准流程下，选择单一品类先行试点通常一周内可完成建档、赋码与扫码验证；多基地、多品类全面铺开则建议分阶段推进，先在核心单品上跑通数据链路，再逐步扩展。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="block alt" id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Insight</span>
+        <h2>溯源动态与观察</h2>
+        <p>围绕农产品溯源一物一码管理系统在产地、渠道与消费端的变化，整理近期值得关注的方向。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <time datetime="2026-11-28">2026-11-28</time>
+          <h3>产地直供模式下的溯源需求升温</h3>
+          <p>越来越多的生鲜渠道要求供应商提供单品级溯源凭证，一物一码正在从“加分项”变为“准入项”，中小基地对轻量赋码工具的接受度明显提升。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-19">2026-11-19</time>
+          <h3>冷链温控数据成为追溯关键节点</h3>
+          <p>消费者对生鲜新鲜度的关注向运输环节延伸，温度曲线与时效记录已纳入溯源页展示范围，成为农产品质量追溯系统的重要组成。</p>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-06">2026-11-06</time>
+          <h3>区域公用品牌推动统一赋码标准</h3>
+          <p>部分产区开始尝试以统一的码规则管理区域品牌农产品，通过农产品溯源平台汇聚基地与批次数据，提升区域品牌的整体辨识度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block" id="contact">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>开启你的农产品溯源一物一码管理系统</h2>
+          <p>留下联系方式，我们将在工作时间内提供方案演示与试点建议，帮助你确定首个赋码品类与采集字段。</p>
+        </div>
+        <form class="cta-form" id="ctaForm">
+          <input type="text" name="phone" placeholder="请输入手机号或邮箱" aria-label="请输入手机号或邮箱" required>
+          <button class="btn btn-primary" type="submit">预约演示</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>青禾码 · 农产品溯源一物一码</h4>
+        <p>专注农产品溯源一物一码管理系统建设，提供从赋码、采集、验真到数据分析的一体化服务，服务种植基地、加工企业与渠道商。农产品溯源一物一码管理系统让每份农产品都可查、可信、可追溯。</p>
+      </div>
+      <div>
+        <h4>系统能力</h4>
+        <ul>
+          <li><a href="#capability">一物一码赋码中心</a></li>
+          <li><a href="#capability">全链条数据采集</a></li>
+          <li><a href="#capability">扫码验真与防伪</a></li>
+          <li><a href="#capability">召回与风险处置</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>行业方案</h4>
+        <ul>
+          <li><a href="#industry">种植与养殖基地</a></li>
+          <li><a href="#industry">加工与包装企业</a></li>
+          <li><a href="#industry">商超与生鲜渠道</a></li>
+          <li><a href="#industry">监管与行业协会</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#process">赋码流程</a></li>
+          <li><a href="#cases">落地案例</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">免费试用</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 青禾码 农产品溯源一物一码管理系统</span>
+      <span>本页内容用于产品与方案介绍</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "青禾码 农产品溯源一物一码管理系统",
+  "url": "https://www.qinghe-trace.cn/",
+  "description": "农产品溯源一物一码管理系统，提供一物一码赋码、全程质量追溯与扫码防伪，助力农产品品牌可信化升级。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "青禾码",
+    "description": "农产品溯源一物一码管理系统与农产品溯源平台服务商"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.qinghe-trace.cn/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'关闭 ▴':'菜单 ▾';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单 ▾';
+    }
+  });
+
+  /* 提示条 */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  /* 品类筛选 + 搜索 */
+  var tabs=document.querySelectorAll('.tab');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case-card'));
+  var searchInput=document.getElementById('caseSearch');
+  var searchBtn=document.getElementById('caseSearchBtn');
+  var emptyTip=document.getElementById('emptyTip');
+  var activeCat='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var catOk=(activeCat==='all')||(card.dataset.cat===activeCat);
+      var text=(card.dataset.key+' '+card.textContent).toLowerCase();
+      var kwOk=(kw==='')||(text.indexOf(kw)>=0);
+      var show=catOk&&kwOk;
+      card.style.display=show?'':'none';
+      if(show){visible++;}
+    });
+    emptyTip.style.display=visible?'none':'block';
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('is-active');});
+      t.classList.add('is-active');
+      activeCat=t.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click',function(){
+    applyFilter();
+    showToast(searchInput.value.trim()?'已按“'+searchInput.value.trim()+'”筛选案例':'已显示全部案例');
+  });
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyFilter();}});
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var countEl=btn.querySelector('.like-count');
+      var n=parseInt(countEl.textContent,10);
+      var liked=btn.classList.toggle('is-liked');
+      countEl.textContent=liked?(n+1):(n-1);
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      btn.firstChild.nodeValue=liked?'♥ 已赞 ':'♡ 点赞 ';
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('is-saved');
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入收藏列表':'已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=window.location.origin+window.location.pathname+'#cases';
+      function done(){showToast('案例链接已复制到剪贴板');}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done();}catch(err){showToast('复制失败，请手动复制地址栏链接');}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* CTA 表单前端反馈 */
+  var ctaForm=document.getElementById('ctaForm');
+  ctaForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var val=ctaForm.querySelector('input').value.trim();
+    var okPhone=/^1[3-9]\d{9}$/.test(val);
+    var okMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if(okPhone||okMail){
+      showToast('预约已提交，我们将在 1 个工作日内与您联系');
+      ctaForm.reset();
+    }else{
+      showToast('请填写正确的手机号或邮箱');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.style.display=window.scrollY>520?'block':'none';
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
